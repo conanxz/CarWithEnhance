@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Android 11+ 包可见性：用于检查 QQ 音乐是否安装 -->
+    <queries>
+        <package android:name="com.tencent.qqmusic" />
+        <package android:name="com.miui.carlink" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:label="CarWith 增强"
+        android:supportsRtl="true">
+
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="CarWith 增强：上车续播修正（等待 QQ 音乐恢复会话后走官方续播）+ 天气定时刷新" />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="82" />
+        <!-- 静态作用域声明：LSPosed 据此标记"推荐应用"并默认勾选 -->
+        <meta-data
+            android:name="xposedscope"
+            android:resource="@array/carwith_scope" />
+
+    </application>
+
+</manifest>

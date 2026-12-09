@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 签名信息从 local.properties 读，避免密码进版本库
+def localProps = new Properties()
+def lpFile = rootProject.file('local.properties')
+if (lpFile.exists()) {
+    lpFile.withInputStream { localProps.load(it) }
+}
+
+android {
+    namespace 'io.github.conanxz.carwithenhance'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.conanxz.carwithenhance'
+        minSdk 28
+        targetSdk 35
+        versionCode 2026120807
+        versionName '1.1.3'
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(localProps.getProperty('CWE_STORE_FILE', 'carwithenhance.jks'))
+            storePassword localProps.getProperty('CWE_STORE_PASSWORD', '')
+            keyAlias localProps.getProperty('CWE_KEY_ALIAS', 'carwithenhance')
+            keyPassword localProps.getProperty('CWE_KEY_PASSWORD', '')
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    // Xposed API 只在编译时需要，运行时由 LSPosed 提供，不打包进 APK
+    compileOnly files('libs_xposed.jar')
+}
