@@ -5,6 +5,7 @@
     <queries>
         <package android:name="com.tencent.qqmusic" />
         <package android:name="com.miui.carlink" />
+        <package android:name="com.miui.weather2" />
     </queries>
 
     <application
@@ -17,7 +18,7 @@
             android:value="true" />
         <meta-data
             android:name="xposeddescription"
-            android:value="CarWith 增强：上车续播修正（等待 QQ 音乐恢复会话后走官方续播）+ 天气定时刷新" />
+            android:value="CarWith 增强：上车续播修正 + 天气每 3 分钟重新定位并刷新（需给 CarWith 授权 root）" />
         <meta-data
             android:name="xposedminversion"
             android:value="82" />

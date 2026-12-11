@@ -17,8 +17,8 @@ android {
         applicationId 'io.github.conanxz.carwithenhance'
         minSdk 28
         targetSdk 35
-        versionCode 2026120807
-        versionName '1.1.3'
+        versionCode 2026121112
+        versionName '1.2.11'
     }
 
     signingConfigs {

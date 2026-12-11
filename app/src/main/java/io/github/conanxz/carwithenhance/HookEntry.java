@@ -9,21 +9,19 @@ import de.robv.android.xposed.XposedBridge;
 import de.robv.android.xposed.callbacks.XC_LoadPackage;
 
 /**
- * LSPosed 模块入口 —— CarWith（显示名 CarWith，包名 com.miui.carlink）。
+ * LSPosed 模块入口。
  *
- * <p>当前版本只做一件事：修正"上车续播"被打成"播热门歌单"的问题。
- * 天气定时刷新在后续版本加入。
- *
- * <p>为什么等 Application.onCreate：需要 Context 且目标类此时已可加载；
- * 早于此时机 Xposed 环境未就绪，晚于此时机可能错过车机连接。
+ * <p>CarWith 进程：上车续播修正 + 天气定时与联动刷新。
+ * 小米天气进程：接收 CarWith 通知，清零定位缓存并强制刷新天气。
  */
 public class HookEntry implements IXposedHookLoadPackage {
 
     public static final String PKG = "com.miui.carlink";
+    public static final String WEATHER_PKG = "com.miui.weather2";
 
     @Override
     public void handleLoadPackage(final XC_LoadPackage.LoadPackageParam lp) {
-        if (!PKG.equals(lp.packageName)) return;
+        if (!PKG.equals(lp.packageName) && !WEATHER_PKG.equals(lp.packageName)) return;
 
         XposedBridge.log("[CarWithEnhance] 注入进程 " + lp.processName);
 
@@ -37,8 +35,12 @@ public class HookEntry implements IXposedHookLoadPackage {
                         L.i("==================== CarWithEnhance 启动 ====================");
                         L.i("进程=" + lp.processName + " pid=" + android.os.Process.myPid()
                                 + " 包名=" + lp.packageName);
-                        ResumeFix.install(lp.classLoader, app);
-                        WeatherFix.install(lp.classLoader, app);
+                        if (PKG.equals(lp.packageName)) {
+                            ResumeFix.install(lp.classLoader, app);
+                            WeatherFix.install(lp.classLoader, app);
+                        } else {
+                            WeatherAppFix.install(app);
+                        }
                         L.i("安装流程结束");
                     } catch (Throwable t) {
                         L.e("初始化失败", t);

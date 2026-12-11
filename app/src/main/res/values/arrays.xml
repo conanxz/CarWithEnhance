@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- LSPosed 静态作用域：CarWith（显示名 CarWith，包名 com.miui.carlink） -->
+    <!-- 推荐作用域：仅 CarWith。天气重定位由 root 查询天气定位 Provider 完成，
+         不需要注入小米天气进程。 -->
     <string-array name="carwith_scope">
         <item>com.miui.carlink</item>
     </string-array>
